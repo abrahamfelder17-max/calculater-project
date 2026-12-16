@@ -1,3 +1,9 @@
+/* Variables for storing calculator operands and operator */
+let firstNumber = null;
+let operaror = null;
+let secondNumber = null;
+
+
 /* The four methods for the calculater */
 const add = function(a, b) {
     return a + b;

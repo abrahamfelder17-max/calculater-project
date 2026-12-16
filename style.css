@@ -27,3 +27,38 @@ body{
     gap: 20px;
     box-sizing: border-box;
 }
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.buttons button {
+    width: calc((100% - 30px) / 4);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: none;
+    font-size: 30px;
+    color: white;
+    background-color: #333333;
+    cursor: pointer;
+}
+
+.buttons .operator,
+.buttons .equals  {
+    background-color: #ff9500;
+}
+
+.buttons .special {
+    background-color: #606060;
+}
+
+.buttons .number,
+.buttons .decimal {
+    background-color: #333333;
+}
+
+.buttons .sign {
+    background-color: #333333;
+}

@@ -9,6 +9,15 @@ body{
     font-family: Arial, sans-serif;
 }
 
+.display{
+    font-size: 80px;
+    font-weight: 300;
+    text-align: right;
+    color: white;
+    min-height: 100px;
+    padding: 10px;
+}
+
 .calculator {
     width: 360px;
     max-width: 100%;
@@ -16,4 +25,5 @@ body{
     display: flex;
     flex-direction: column;
     gap: 20px;
+    box-sizing: border-box;
 }

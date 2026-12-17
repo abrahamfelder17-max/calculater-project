@@ -60,7 +60,14 @@ const operatorButtons = document.querySelectorAll(".operator");
 /*  */
 operatorButtons.forEach(operatorButton => {
     operatorButton.addEventListener("click", () => {
-        firstNumber = Number(currentInput);
+        if (operator!== null && shouldResetYourDisplay === false) {
+            secondNumber = Number(currentInput);
+            firstNumber = operate(operator, firstNumber, secondNumber);
+            display.textContent = firstNumber;
+            currentInput = String(firstNumber);
+        } else {
+            firstNumber = Number(currentInput);
+        }; 
         operator = operatorButton.textContent;
         shouldResetYourDisplay = true; 
     });

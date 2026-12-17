@@ -22,7 +22,7 @@ const multiply = function (a, b) {
 };
 
 const divide = function (a, b) {
-   // Prevent division by zero.
+  // Prevent division by zero.
   if (b === 0) {
     return "Error";
   } else {
@@ -43,8 +43,8 @@ function operate(oper, firstN, secondN) {
   } else if (oper === "÷") {
     result = divide(firstN, secondN);
   }
-  
-   // Round numeric results to eight decimal places.
+
+  // Round numeric results to eight decimal places.
   // Non-numeric results, such as "Error", remain unchanged.
   if (typeof result === "number") {
     return Number(result.toFixed(8));
@@ -65,11 +65,11 @@ numberButtons.forEach((button) => {
       display.textContent = button.textContent;
       shouldResetYourDisplay = false;
     } else {
-        // Append additional digits to the current number.
+      // Append additional digits to the current number.
       display.textContent += button.textContent;
     }
 
-     // Keep the stored input synchronized with the display.
+    // Keep the stored input synchronized with the display.
     currentInput = display.textContent;
   });
 });
@@ -80,12 +80,11 @@ const operatorButtons = document.querySelectorAll(".operator");
 /* Handle operator selection and consecutive calculations. */
 operatorButtons.forEach((operatorButton) => {
   operatorButton.addEventListener("click", () => {
-
     // Prevent calculations while an error is displayed.
     if (display.textContent === "Error") {
       return;
     }
-    
+
     // Evaluate the previous operation if both operands are available.
     if (operator !== null && shouldResetYourDisplay === false) {
       secondNumber = Number(currentInput);
@@ -93,18 +92,16 @@ operatorButtons.forEach((operatorButton) => {
       display.textContent = firstNumber;
       currentInput = String(firstNumber);
 
-
-       // Reset the calculator state if the calculation fails.
+      // Reset the calculator state if the calculation fails.
       // Keep the error message visible until new input is entered.
       if (firstNumber === "Error") {
         firstNumber = null;
         secondNumber = null;
-        operator = null; 
+        operator = null;
         currentInput = "";
         shouldResetYourDisplay = true;
         return;
       }
-
     } else {
       // Store the first operand when no calculation is ready.
       firstNumber = Number(currentInput);
@@ -121,8 +118,7 @@ const equalsButton = document.querySelector(".equals");
 
 /* Evaluate the pending calculation and display the result. */
 equalsButton.addEventListener("click", () => {
-
-    // Prevent calculations when required input is missing.
+  // Prevent calculations when required input is missing.
   if (
     firstNumber === null ||
     operator === null ||
@@ -135,7 +131,7 @@ equalsButton.addEventListener("click", () => {
   const result = operate(operator, firstNumber, secondNumber);
   display.textContent = result;
 
-   // Preserve the result while clearing the previous operation.
+  // Preserve the result while clearing the previous operation.
   // Allow the user to continue calculating or enter a new number.
   currentInput = String(result);
   firstNumber = null;

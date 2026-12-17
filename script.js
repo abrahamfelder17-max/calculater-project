@@ -1,14 +1,14 @@
-/* The number from the input would be stored here. */
+/* Stores the number currently being entered as a string. */
 let currentInput = "";
-/* Resating after every time you click a number. */
+/* Determines whether the next digit should replace the display. */
 let shouldResetYourDisplay = false;
 
-/* Variables for storing calculator operands and operator. */
+/* Stores the operands and the selected arithmetic operator. */
 let firstNumber = null;
 let operator = null;
 let secondNumber = null;
 
-/* The four methods for the calculater. */
+/* Basic arithmetic functions. */
 const add = function (a, b) {
   return a + b;
 };
@@ -22,61 +22,137 @@ const multiply = function (a, b) {
 };
 
 const divide = function (a, b) {
-  return a / b;
-};
-
-function operate(oper, firstN, secondN) {
-  if (oper === "+") {
-    return add(firstN, secondN);
-  } else if (oper === "-") {
-    return subtract(firstN, secondN);
-  } else if (oper === "×") {
-    return multiply(firstN, secondN);
-  } else if (oper === "÷") {
-    return divide(firstN, secondN);
+   // Prevent division by zero.
+  if (b === 0) {
+    return "Error";
+  } else {
+    return a / b;
   }
 };
 
-/* Conecting the numners. */
+/* Performs the calculation based on the selected operator. */
+function operate(oper, firstN, secondN) {
+  let result;
+
+  if (oper === "+") {
+    result = add(firstN, secondN);
+  } else if (oper === "-") {
+    result = subtract(firstN, secondN);
+  } else if (oper === "×") {
+    result = multiply(firstN, secondN);
+  } else if (oper === "÷") {
+    result = divide(firstN, secondN);
+  }
+  
+   // Round numeric results to eight decimal places.
+  // Non-numeric results, such as "Error", remain unchanged.
+  if (typeof result === "number") {
+    return Number(result.toFixed(8));
+  }
+
+  return result;
+}
+
+/* Select the calculator display and number buttons. */
 const display = document.querySelector(".display");
 const numberButtons = document.querySelectorAll(".number");
 
-/* Loops through the buttons and makes them reacte to click and display the number. And saves the number in the variable currentInput. */
-numberButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        if (display.textContent.trim() === "0" || shouldResetYourDisplay === true) {
-            display.textContent = button.textContent;
-            shouldResetYourDisplay = false;
-        } else {
-           display.textContent += button.textContent;
-        }
-        currentInput = display.textContent;
-    });
+/* Handle number input and update the calculator display. */
+numberButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    // Replace the display when starting a new number.
+    if (display.textContent.trim() === "0" || shouldResetYourDisplay === true) {
+      display.textContent = button.textContent;
+      shouldResetYourDisplay = false;
+    } else {
+        // Append additional digits to the current number.
+      display.textContent += button.textContent;
+    }
+
+     // Keep the stored input synchronized with the display.
+    currentInput = display.textContent;
+  });
 });
 
-/* Selects the operating buttons. */
+/* Select the arithmetic operator buttons. */
 const operatorButtons = document.querySelectorAll(".operator");
 
-/*  */
-operatorButtons.forEach(operatorButton => {
-    operatorButton.addEventListener("click", () => {
-        if (operator!== null && shouldResetYourDisplay === false) {
-            secondNumber = Number(currentInput);
-            firstNumber = operate(operator, firstNumber, secondNumber);
-            display.textContent = firstNumber;
-            currentInput = String(firstNumber);
-        } else {
-            firstNumber = Number(currentInput);
-        }; 
-        operator = operatorButton.textContent;
-        shouldResetYourDisplay = true; 
-    });
+/* Handle operator selection and consecutive calculations. */
+operatorButtons.forEach((operatorButton) => {
+  operatorButton.addEventListener("click", () => {
+
+    // Prevent calculations while an error is displayed.
+    if (display.textContent === "Error") {
+      return;
+    }
+    
+    // Evaluate the previous operation if both operands are available.
+    if (operator !== null && shouldResetYourDisplay === false) {
+      secondNumber = Number(currentInput);
+      firstNumber = operate(operator, firstNumber, secondNumber);
+      display.textContent = firstNumber;
+      currentInput = String(firstNumber);
+
+
+       // Reset the calculator state if the calculation fails.
+      // Keep the error message visible until new input is entered.
+      if (firstNumber === "Error") {
+        firstNumber = null;
+        secondNumber = null;
+        operator = null; 
+        currentInput = "";
+        shouldResetYourDisplay = true;
+        return;
+      }
+
+    } else {
+      // Store the first operand when no calculation is ready.
+      firstNumber = Number(currentInput);
+    }
+
+    // Store the selected operator and prepare for the next operand.
+    operator = operatorButton.textContent;
+    shouldResetYourDisplay = true;
+  });
 });
 
+/* Select the equals button. */
 const equalsButton = document.querySelector(".equals");
 
+/* Evaluate the pending calculation and display the result. */
 equalsButton.addEventListener("click", () => {
-    secondNumber = Number(currentInput);
-    const result = operate(operator, firstNumber, secondNumber);
-    display.textContent = result;
+
+    // Prevent calculations when required input is missing.
+  if (
+    firstNumber === null ||
+    operator === null ||
+    shouldResetYourDisplay === true
+  ) {
+    return;
+  }
+
+  secondNumber = Number(currentInput);
+  const result = operate(operator, firstNumber, secondNumber);
+  display.textContent = result;
+
+   // Preserve the result while clearing the previous operation.
+  // Allow the user to continue calculating or enter a new number.
+  currentInput = String(result);
+  firstNumber = null;
+  secondNumber = null;
+  operator = null;
+  shouldResetYourDisplay = true;
+});
+
+/* Select the AC (All Clear) button. */
+const clearButton = document.querySelector(".clear");
+
+/* Reset all calculator variables and restore the initial display. */
+clearButton.addEventListener("click", () => {
+  firstNumber = null;
+  secondNumber = null;
+  operator = null;
+  currentInput = "";
+  shouldResetYourDisplay = false;
+  display.textContent = "0";
 });

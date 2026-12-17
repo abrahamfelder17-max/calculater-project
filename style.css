@@ -1,64 +1,55 @@
-body{
-    background-color: black;
-    color: white;
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: Arial, sans-serif;
+body {
+  background-color: black;
+  color: white;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
 }
 
-.display{
-    font-size: 80px;
-    font-weight: 300;
-    text-align: right;
-    color: white;
-    min-height: 100px;
-    padding: 10px;
+.display {
+  font-size: 80px;
+  font-weight: 300;
+  text-align: right;
+  color: white;
+  min-height: 100px;
+  padding: 10px;
 }
 
 .calculator {
-    width: 360px;
-    max-width: 100%;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
 }
 
 .buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .buttons button {
-    width: calc((100% - 30px) / 4);
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    border: none;
-    font-size: 30px;
-    color: white;
-    background-color: #333333;
-    cursor: pointer;
+  width: calc((100% - 30px) / 4);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: none;
+  font-size: 30px;
+  color: white;
+  background-color: #333333;
+  cursor: pointer;
 }
 
 .buttons .operator,
-.buttons .equals  {
-    background-color: #ff9500;
+.buttons .equals {
+  background-color: #ff9500;
 }
 
 .buttons .special {
-    background-color: #606060;
-}
-
-.buttons .number,
-.buttons .decimal {
-    background-color: #333333;
-}
-
-.buttons .sign {
-    background-color: #333333;
+  background-color: #606060;
 }

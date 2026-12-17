@@ -1,9 +1,11 @@
 /* The number from the input would be stored here. */
 let currentInput = "";
+/* Resating after every time you click a number. */
+let shouldResetYourDisplay = false;
 
 /* Variables for storing calculator operands and operator. */
 let firstNumber = null;
-let operaror = null;
+let operator = null;
 let secondNumber = null;
 
 /* The four methods for the calculater. */
@@ -28,21 +30,23 @@ function operate(oper, firstN, secondN) {
     return add(firstN, secondN);
   } else if (oper === "-") {
     return subtract(firstN, secondN);
-  } else if (oper === "*") {
+  } else if (oper === "×") {
     return multiply(firstN, secondN);
-  } else if (oper === "/") {
+  } else if (oper === "÷") {
     return divide(firstN, secondN);
   }
-}
+};
+
 /* Conecting the numners. */
 const display = document.querySelector(".display");
 const numberButtons = document.querySelectorAll(".number");
 
-/* Loops through the buttons and makes them reacte to click and display the number. */
+/* Loops through the buttons and makes them reacte to click and display the number. And saves the number in the variable currentInput. */
 numberButtons.forEach(button => {
     button.addEventListener("click", () => {
-        if (display.textContent.trim() === "0") {
+        if (display.textContent.trim() === "0" || shouldResetYourDisplay === true) {
             display.textContent = button.textContent;
+            shouldResetYourDisplay = false;
         } else {
            display.textContent += button.textContent;
         }
@@ -50,3 +54,22 @@ numberButtons.forEach(button => {
     });
 });
 
+/* Selects the operating buttons. */
+const operatorButtons = document.querySelectorAll(".operator");
+
+/*  */
+operatorButtons.forEach(operatorButton => {
+    operatorButton.addEventListener("click", () => {
+        firstNumber = Number(currentInput);
+        operator = operatorButton.textContent;
+        shouldResetYourDisplay = true; 
+    });
+});
+
+const equalsButton = document.querySelector(".equals");
+
+equalsButton.addEventListener("click", () => {
+    secondNumber = Number(currentInput);
+    const result = operate(operator, firstNumber, secondNumber);
+    display.textContent = result;
+});

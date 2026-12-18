@@ -191,3 +191,41 @@ backspaceButton.addEventListener("click", () => {
   }
   display.textContent = currentInput;
 });
+
+/* Select the percentage button. */
+const percentageButton = document.querySelector(".percentage");
+
+/* Convert the current number into a percentage. */
+percentageButton.addEventListener("click", () => {
+  // Prevent percentage calculations during errors or while waiting for a new operand.
+  if (
+    display.textContent === "Error" ||
+    (shouldResetYourDisplay === true && operator !== null)
+  ) {
+    return;
+  }
+
+  // Divide the current number by 100.
+  currentInput = String(Number(currentInput) / 100);
+
+  display.textContent = currentInput;
+});
+
+/* Selects the sign button. */
+const signButton = document.querySelector(".sign");
+
+/* Toggle the sign of the current number. */
+signButton.addEventListener("click", () => {
+  // Prevent sign changes during errors or while waiting for a new operand.
+  if (
+    display.textContent === "Error" ||
+    (shouldResetYourDisplay === true && operator !== null)
+  ) {
+    return;
+  }
+
+  // Convert between positive and negative values.
+  currentInput = String(Number(currentInput) * -1);
+
+  display.textContent = currentInput;
+});

@@ -229,3 +229,44 @@ signButton.addEventListener("click", () => {
 
   display.textContent = currentInput;
 });
+
+/* Handle calculator input from the physical keyboard. */
+document.addEventListener("keydown", (event) => {
+  // Connect keyboard digits to number buttons.
+  numberButtons.forEach((button) => {
+    if (button.textContent === event.key) {
+      button.click();
+    }
+  });
+
+  // Map keyboard operators to their corresponding calculator symbols.
+  operatorButtons.forEach((button) => {
+    if (button.textContent === event.key) {
+      button.click();
+    } else if (event.key === "-" && button.textContent === "−") {
+      button.click();
+    } else if (event.key === "*" && button.textContent === "×") {
+      button.click();
+    } else if (event.key === "/" && button.textContent === "÷") {
+      button.click();
+    }
+  });
+
+  // Evaluate the calculation using Enter or the equals key.
+  if (event.key === "Enter" || event.key === "=") {
+    event.preventDefault();
+    equalsButton.click();
+  } else if (event.key === ".") {
+    // Insert a decimal point.
+    decimalButton.click();
+  } else if (event.key === "Backspace") {
+    // Delete the last character from the current input.
+    backspaceButton.click();
+  } else if (event.key === "Escape") {
+    // Reset the calculator using the Escape key.
+    clearButton.click();
+  } else if (event.key === "%") {
+    // Convert the current number into a percentage.
+    percentageButton.click();
+  }
+});

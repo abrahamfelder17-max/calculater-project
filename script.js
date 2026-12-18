@@ -152,3 +152,42 @@ clearButton.addEventListener("click", () => {
   shouldResetYourDisplay = false;
   display.textContent = "0";
 });
+
+/* Selects the decimal button. */
+const decimalButton = document.querySelector(".decimal");
+
+/* Handle decimal input and prevent duplicate decimal points. */
+decimalButton.addEventListener("click", () => {
+  // Start a new decimal number when necessary.
+  if (shouldResetYourDisplay === true || currentInput === "") {
+    currentInput = "0";
+    shouldResetYourDisplay = false;
+  }
+
+  // Prevent multiple decimal points in the same number.
+  if (currentInput.includes(".")) {
+    return;
+  }
+
+  currentInput += ".";
+  display.textContent = currentInput;
+});
+
+/* Selects the backspace button. */
+const backspaceButton = document.querySelector(".backspace");
+
+/* Remove the last character from the current input. */
+backspaceButton.addEventListener("click", () => {
+  // Prevent backspace from modifying completed results or error messages.
+  if (shouldResetYourDisplay === true || display.textContent === "Error") {
+    return;
+  }
+
+  currentInput = currentInput.slice(0, -1);
+
+  // Restore zero when all characters have been deleted.
+  if (currentInput === "") {
+    currentInput = "0";
+  }
+  display.textContent = currentInput;
+});
